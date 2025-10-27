@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario de Apoyo Psicológico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fce4ec, #e1bee7, #ede7f6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    /* --- Estilos tarjeta superior (HTML 2) --- */
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      margin-bottom: 40px;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card h1 {
+      font-size: 2rem;
+      color: #6a1b9a;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .mensaje {
+      font-size: 1.4rem;
+      color: #4a148c;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(to right, #8e24aa, #d81b60);
+      color: white;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .boton:hover {
+      background: linear-gradient(to right, #6a1b9a, #c2185b);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .icono {
+      font-size: 1.4rem;
+    }
+
+    /* --- Estilos del formulario original (HTML 1) --- */
+    .formulario {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c7a7b;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #374151;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      resize: vertical;
+    }
+
+    textarea {
+      height: 80px;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1ebe5b;
+    }
+
+    .mensaje-final {
+      margin-top: 20px;
+      text-align: center;
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .card h1 {
+        font-size: 1.6rem;
+      }
+
+      .mensaje {
+        font-size: 1.2rem;
+      }
+
+      .boton {
+        font-size: 1rem;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tarjeta de bienvenida (HTML 2) -->
+  <div class="card">
+    <h1>Conecta con tu Bienestar 🌸</h1>
+    <div class="mensaje">
+      A veces, hablar con alguien que te escuche de verdad puede marcar la diferencia.  
+      <br><br>
+      No estás sol@ — mereces bienestar, claridad y paz interior. 💜
+    </div>
+    <a class="boton" href="https://wa.me/59169494343" target="_blank" rel="noopener noreferrer" aria-label="Habla con la Psicóloga por WhatsApp">
+      <span class="icono">💬</span>
+      Habla con la Psicóloga
+    </a>
+  </div>
+
+  <!-- Formulario original (HTML 1) -->
+  <form class="formulario" id="formulario">
+    <h2>Formulario de Apoyo Psicológico</h2>
+
+    <label for="nombre">Nombre (opcional):</label>
+    <input type="text" id="nombre">
+
+    <label for="edad">Edad:</label>
+    <input type="number" id="edad" required>
+
+    <label for="motivo">¿Por qué estás aquí? ¿Qué te llevó a buscar apoyo?</label>
+    <textarea id="motivo" required></textarea>
+
+    <label for="violencia">¿Estás sufriendo algún tipo de violencia?</label>
+    <select id="violencia" required>
+      <option value="">-- Selecciona --</option>
+      <option value="No">No</option>
+      <option value="Física">Sí, violencia física</option>
+      <option value="Emocional">Sí, emocional o psicológica</option>
+      <option value="Sexual">Sí, violencia sexual</option>
+      <option value="Económica">Sí, violencia económica</option>
+      <option value="Otro">Otro tipo</option>
+    </select>
+
+    <label for="frecuencia">¿Con qué frecuencia ocurre?</label>
+    <select id="frecuencia">
+      <option value="">-- Selecciona --</option>
+      <option value="Ocasionalmente">Ocasionalmente</option>
+      <option value="Frecuente">Con frecuencia</option>
+      <option value="Diaria">Diariamente</option>
+    </select>
+
+    <label for="agresor">¿Quién ejerce esa violencia?</label>
+    <input type="text" id="agresor">
+
+    <label for="riesgo">¿Te sientes en peligro ahora?</label>
+    <select id="riesgo" required>
+      <option value="">-- Selecciona --</option>
+      <option value="No">No</option>
+      <option value="Sí">Sí</option>
+      <option value="No estoy segura">No estoy segura</option>
+    </select>
+
+    <label for="mensaje">¿Deseas agregar algo más?</label>
+    <textarea id="mensaje"></textarea>
+
+    <button type="submit">Enviar por WhatsApp</button>
+
+    <p class="mensaje-final">No estás solo/a, estoy aquí para escucharte 💚</p>
+  </form>
+
+  <script>
+    document.getElementById('formulario').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Número de WhatsApp (sin espacios ni signos)
+      const numero = "59164888073";
+
+      // Recolectar datos
+      const nombre = document.getElementById('nombre').value;
+      const edad = document.getElementById('edad').value;
+      const motivo = document.getElementById('motivo').value;
+      const violencia = document.getElementById('violencia').
